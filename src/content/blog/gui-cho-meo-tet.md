@@ -3,7 +3,7 @@ title: "Gửi chó mèo dịp Tết cần chuẩn bị gì?"
 description: "Cả 23 chi nhánh PetHealth nhận lưu trú dịp Tết, mỗi bé một lồng riêng. Điều kiện nhận bé và những thứ nên mang theo."
 pubDate: 2026-12-21
 tag: "Lưu trú"
-heroImage: "/static/img/blog/gui-cho-meo-tet.png"
+heroImage: "/static/img/blog/gui-cho-meo-tet.jpg"
 reviewer: "BS.TY Bùi Thị Phượng Liên (bác sĩ chuyên khoa)"
 source: "sources/pethealth/cho-dang/2026-12-21-gui-cho-meo-tet/bai-goc.md"
 ---

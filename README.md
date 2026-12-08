@@ -26,7 +26,7 @@ title: "Chó con bị ho: khi nào cần đi khám?"
 description: "Một hai câu tóm tắt, hiện trên thẻ bài viết và khi chia sẻ."
 pubDate: 2026-12-20
 tag: "Hô hấp"
-heroImage: "/static/img/blog/cho-con-bi-ho.png"
+heroImage: "/static/img/blog/cho-con-bi-ho.jpg"
 reviewer: "BS.TY Bùi Thị Phượng Liên (bác sĩ chuyên khoa)"
 ---
 Đoạn mở đầu.
@@ -47,8 +47,16 @@ reviewer: "BS.TY Bùi Thị Phượng Liên (bác sĩ chuyên khoa)"
 
 ### Ảnh bìa
 
-- Ảnh bìa dọc tỉ lệ 4:5. Đặt thêm một bản `.webp` cùng tên, cỡ 720x900, cạnh file PNG (ví dụ `cho-con-bi-ho.webp` cạnh `cho-con-bi-ho.png`). Site tự dùng bản webp nhẹ hơn để hiển thị, còn file PNG giữ làm ảnh khi chia sẻ lên Facebook hay Zalo.
-- Không có bản webp thì site dùng thẳng file PNG, vẫn chạy bình thường.
+Dùng ảnh chụp gốc chưa chỉnh sửa, không dùng poster đã thêm chữ để đăng Facebook. Ảnh bìa nằm ngang 4:3, site tự đóng khung và đóng dấu logo ở góc. Tạo ảnh bằng script (chạy ở thư mục gốc của repo):
+
+```
+node scripts/anh-bia.mjs cho-con-bi-ho "D:/duong-dan/anh-goc.jpg"
+node scripts/anh-bia.mjs cho-meo-non anh-cho.jpg anh-meo.jpg --y=0.6
+```
+
+- Một ảnh thì cắt ngang 4:3, hai ảnh thì ghép đôi cạnh nhau. `--y` chọn phần giữ lại theo chiều dọc: 0 là mép trên, 0.5 là giữa (mặc định), 1 là mép dưới. Ảnh xoay theo EXIF của điện thoại.
+- Script ghi vào `public/static/img/blog/` ba file: `<slug>.jpg` 1200x900 (đặt vào `heroImage`), `<slug>.webp` cùng cỡ để hiển thị nhẹ hơn, và `<slug>-chia-se.jpg` 1200x630 có khung xanh và logo, site tự dùng khi bài được chia sẻ lên Facebook hay Zalo.
+- Không có bản webp hay bản chia sẻ thì site dùng thẳng file trong `heroImage`.
 
 ### Chủ đề
 

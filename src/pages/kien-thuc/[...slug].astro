@@ -5,7 +5,7 @@ import Crumbs from "../../components/Crumbs.astro";
 import PostCard from "../../components/PostCard.astro";
 import { BRANCH_COUNT, HOTLINE, HOTLINE_TEL, LOGO, SITE_NAME, SOCIAL, slugify, vnDate } from "../../consts";
 import { topicOf } from "../../data/topics";
-import { coverWebp, getPosts, postUrl, readMinutes, type Post } from "../../lib/posts";
+import { coverWebp, getPosts, shareImage, postUrl, readMinutes, type Post } from "../../lib/posts";
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
@@ -28,6 +28,7 @@ const { Content } = await render(post);
 const topic = topicOf(tag);
 const topicSlug = topic.slug || slugify(tag);
 const webp = coverWebp(heroImage);
+const ogImage = shareImage(heroImage) ?? heroImage;
 const url = new URL(postUrl(post), Astro.site).href;
 const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 const orgId = new URL("/#org", Astro.site).href;
@@ -76,7 +77,7 @@ const schema = {
 };
 ---
 
-<Base title={`${title} | PetHealth`} description={description} image={heroImage} ogType="article" schema={schema}>
+<Base title={`${title} | PetHealth`} description={description} image={ogImage} ogType="article" schema={schema}>
 	<div class="progress" aria-hidden="true"><span data-progress></span></div>
 	<header class="container post-head">
 		<div class="post-head__text">
@@ -111,8 +112,11 @@ const schema = {
 				<div class="post-cover">
 					<picture>
 						{webp && <source srcset={webp} type="image/webp" />}
-						<img src={heroImage} alt="" width="720" height="900" fetchpriority="high" decoding="async" />
+						<img src={heroImage} alt="" width="1200" height="900" fetchpriority="high" decoding="async" />
 					</picture>
+					<span class="stamp stamp--lg" aria-hidden="true">
+						<img src={LOGO.small} alt="" width="96" height="96" decoding="async" />
+					</span>
 				</div>
 			)
 		}

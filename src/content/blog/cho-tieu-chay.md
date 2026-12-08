@@ -3,7 +3,7 @@ title: "Chó bị tiêu chảy có nguy hiểm không?"
 description: "Cùng là đi ngoài lỏng, có lúc theo dõi được ở nhà, có lúc phải đưa chó đi ngay. Cách phân biệt theo 3 mức."
 pubDate: 2026-12-09
 tag: "Tiêu hóa"
-heroImage: "/static/img/blog/cho-tieu-chay.png"
+heroImage: "/static/img/blog/cho-tieu-chay.jpg"
 reviewer: "BS.TY Bùi Thị Phượng Liên (bác sĩ chuyên khoa)"
 source: "sources/pethealth/cho-dang/2026-12-09-tieu-chay-cho/bai-goc.md"
 ---

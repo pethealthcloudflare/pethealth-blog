@@ -61,6 +61,13 @@ export function coverWebp(src?: string): string | undefined {
 	return existsSync(join(process.cwd(), "public", webp)) ? webp : undefined;
 }
 
+/** The framed 1200x630 picture made by scripts/anh-bia.mjs (`<name>-chia-se.jpg`), used when the post is shared. */
+export function shareImage(src?: string): string | undefined {
+	if (!src) return undefined;
+	const share = src.replace(/\.(png|jpe?g|webp)$/i, "-chia-se.jpg");
+	return share !== src && existsSync(join(process.cwd(), "public", share)) ? share : undefined;
+}
+
 export type TopicCount = Topic & { count: number };
 
 /** Topics that have at least one article, in the order of TOPICS, then any other tags by name. */

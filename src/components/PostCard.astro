@@ -1,5 +1,5 @@
 ---
-import { slugify, vnDate } from "../consts";
+import { LOGO, slugify, vnDate } from "../consts";
 import { topicOf } from "../data/topics";
 import { coverWebp, postUrl, readMinutes, searchIndex, type Post } from "../lib/posts";
 
@@ -40,7 +40,7 @@ const Heading = level;
 					<img
 						src={heroImage}
 						alt=""
-						width="720"
+						width="1200"
 						height="900"
 						loading={eager ? "eager" : "lazy"}
 						decoding="async"
@@ -51,6 +51,13 @@ const Heading = level;
 				<div class="post-card__empty">
 					<i class="ph ph-paw-print" aria-hidden="true" />
 				</div>
+			)
+		}
+		{
+			heroImage && (
+				<span class="stamp" aria-hidden="true">
+					<img src={LOGO.small} alt="" width="96" height="96" loading="lazy" decoding="async" />
+				</span>
 			)
 		}
 		{

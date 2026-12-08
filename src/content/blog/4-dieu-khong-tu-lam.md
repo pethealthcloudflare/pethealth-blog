@@ -3,7 +3,7 @@ title: "Chó mèo nôn, tiêu chảy, chủ nuôi nên làm gì?"
 description: "Nhiều chủ nuôi xử lý ở nhà trước rồi mới đi khám. Đây là 4 điều nên nhớ trước khi tự xử lý."
 pubDate: 2026-12-11
 tag: "Sơ cứu tại nhà"
-heroImage: "/static/img/blog/4-dieu-khong-tu-lam.png"
+heroImage: "/static/img/blog/4-dieu-khong-tu-lam.jpg"
 reviewer: "BS.TY Bùi Thị Phượng Liên (bác sĩ chuyên khoa)"
 source: "sources/pethealth/cho-dang/2026-12-11-4-viec-khong-tu-lam/bai-goc.md"
 ---

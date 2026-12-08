@@ -3,7 +3,7 @@ title: "Chó mèo nôn: nôn 1–2 lần khác gì nôn kèm bỏ ăn?"
 description: "Nôn 1–2 lần rồi ăn chơi bình thường thường ít đáng lo hơn. Những dấu hiệu nào thì phải đi khám ngay."
 pubDate: 2026-12-07
 tag: "Tiêu hóa"
-heroImage: "/static/img/blog/cho-meo-non.png"
+heroImage: "/static/img/blog/cho-meo-non.jpg"
 reviewer: "BS.TY Bùi Thị Phượng Liên (bác sĩ chuyên khoa)"
 source: "sources/pethealth/cho-dang/2026-12-07-non-cho-meo/bai-goc.md"
 ---

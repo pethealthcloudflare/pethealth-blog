@@ -3,7 +3,7 @@ title: "Tháng 12, Parvo có dấu hiệu tăng cao: nhà có chó con cần là
 description: "Mùa lạnh là thời điểm Parvo thường tăng. Ba việc chủ nuôi chó con nên làm ngay để giảm nguy cơ."
 pubDate: 2026-12-04
 tag: "Chó con"
-heroImage: "/static/img/blog/parvo-cho-con.png"
+heroImage: "/static/img/blog/parvo-cho-con.jpg"
 reviewer: "BS.TY Bùi Thị Phượng Liên (bác sĩ chuyên khoa)"
 source: "sources/pethealth/cho-dang/2026-12-04-parvo-cho-con/bai-goc.md"
 featured: true
