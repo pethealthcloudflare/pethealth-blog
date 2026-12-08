@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { HOTLINE, HOTLINE_TEL, SITE_NAME } from "../consts";
+---
+
+<Base title={`Chính sách bảo mật và điều khoản | ${SITE_NAME}`} description="Cách trang web PetHealth xử lý thông tin của chủ nuôi.">
+	<section class="page-hero">
+		<div class="container">
+			<Crumbs items={[{ label: "Chính sách" }]} />
+			<h1 class="heading-2">Chính sách bảo mật và điều khoản</h1>
+		</div>
+	</section>
+	<section class="section" style="padding-top:0">
+		<div class="container">
+			<div class="prose body-3">
+				<h2 class="heading-5">Thông tin chủ nuôi</h2>
+				<p>Trang web này không thu thập, gửi hay lưu thông tin cá nhân. Biểu mẫu đặt lịch chỉ soạn nội dung ngay trên máy của chủ nuôi để gọi hoặc nhắn cho chi nhánh. Trang không dùng cookie theo dõi.</p>
+				<h2 class="heading-5">Nội dung kiến thức</h2>
+				<p>Bài viết trên trang giúp chủ nuôi hiểu thêm về chăm sóc chó mèo và không thay thế việc khám trực tiếp. Khi bé có dấu hiệu bất thường, hãy liên hệ bác sĩ.</p>
+				<h2 class="heading-5">Giá và ưu đãi</h2>
+				<p>Giá dịch vụ, lịch trống và điều kiện ưu đãi có thể khác nhau theo chi nhánh và thời điểm. Thông tin chính xác do chi nhánh báo khi chủ nuôi liên hệ.</p>
+				<h2 class="heading-5">Liên hệ</h2>
+				<p>Hotline <a class="text-link" href={HOTLINE_TEL}>{HOTLINE}</a>.</p>
+			</div>
+		</div>
+	</section>
+</Base>

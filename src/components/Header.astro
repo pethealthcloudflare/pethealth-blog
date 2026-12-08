@@ -1,0 +1,29 @@
+---
+import Logo from "./Logo.astro";
+import { HOTLINE, HOTLINE_TEL, NAV } from "../consts";
+
+const trim = (p: string) => p.replace(/\/+$/, "") || "/";
+const here = trim(Astro.url.pathname);
+// A section stays marked on its child pages, so an article keeps "Kiến thức" active.
+const current = (href: string) => {
+	const h = trim(href);
+	return here === h || (h !== "/" && here.startsWith(h + "/")) ? "page" : undefined;
+};
+const mobile = [...NAV, { href: "/dat-lich/", label: "Đặt lịch khám" }];
+---
+
+<a class="skip-link body-4" href="#main">Bỏ qua, đến nội dung chính</a>
+<div class="nav-wrap">
+	<nav class="nav" aria-label="Điều hướng chính">
+		<a class="brand title-2" href="/" aria-label="PetHealth, về trang chủ"><Logo /><span>PetHealth</span></a>
+		<ul class="nav-links">
+			{NAV.map((n) => <li><a class="title-4" href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}
+		</ul>
+		<a class="btn btn--primary button-sm" href="/dat-lich/" aria-current={current("/dat-lich/")}>Đặt lịch khám</a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu"><span></span><span></span></button>
+	</nav>
+</div>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+	{mobile.map((n) => <a class="heading-4" href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+	<a class="btn btn--primary btn--lg button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call"></i>Gọi {HOTLINE}</a>
+</div>

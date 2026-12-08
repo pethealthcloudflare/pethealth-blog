@@ -1,0 +1,87 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import PostCard from "../../components/PostCard.astro";
+import { HOTLINE, HOTLINE_TEL, SITE_NAME, vnDate } from "../../consts";
+import { getPosts, type Post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post, others: posts.filter((o) => o.id !== post.id).slice(0, 3) },
+	}));
+}
+
+interface Props {
+	post: Post;
+	others: Post[];
+}
+
+const { post, others } = Astro.props;
+const { title, description, tag, heroImage, reviewer, pubDate, updatedDate } = post.data;
+const { Content } = await render(post);
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "Article",
+	headline: title,
+	description,
+	datePublished: isoDate(pubDate),
+	...(updatedDate ? { dateModified: isoDate(updatedDate) } : {}),
+	...(heroImage ? { image: new URL(heroImage, Astro.site).href } : {}),
+	inLanguage: "vi",
+	...(reviewer ? { reviewedBy: { "@type": "Person", name: reviewer } } : {}),
+	publisher: { "@type": "Organization", name: SITE_NAME },
+};
+---
+
+<Base title={`${title} | PetHealth`} description={description} image={heroImage} ogType="article" schema={schema}>
+	<section class="page-hero" style="padding-bottom:32px">
+		<div class="container">
+			<div class="article" style="gap:16px">
+				<Crumbs items={[{ label: "Kiến thức", href: "/kien-thuc/" }]} />
+				<span class="tag caption-4">{tag}</span>
+				<h1 class="heading-3">{title}</h1>
+				<p class="caption-2 muted">
+					{vnDate(pubDate)}{updatedDate && `, cập nhật ${vnDate(updatedDate)}`}
+				</p>
+			</div>
+		</div>
+	</section>
+	<section style="padding-bottom:64px">
+		<div class="container">
+			<article class="article">
+				{heroImage && <div class="article-cover"><img src={heroImage} alt={title} width="1080" height="1350" /></div>}
+				<div class="article-body body-3"><Content /></div>
+				{
+					reviewer && (
+						<div class="reviewer">
+							<i class="ph ph-seal-check" />
+							<p class="body-6">
+								Nội dung được <strong>{reviewer}</strong>, PetHealth thẩm định.
+							</p>
+						</div>
+					)
+				}
+				<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+					<a class="btn btn--primary btn--lg button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call"></i>Gọi {HOTLINE} để đặt lịch</a>
+					<a class="text-link body-1" href="/kien-thuc/"><i class="ph ph-arrow-left"></i>Về trang Kiến thức</a>
+				</div>
+			</article>
+		</div>
+	</section>
+	{
+		others.length > 0 && (
+			<section class="section" style="padding-top:0">
+				<div class="container">
+					<div class="section-head">
+						<h2 class="heading-4">Bài viết khác</h2>
+					</div>
+					<div class="grid grid--3">{others.map((o) => <PostCard post={o} />)}</div>
+				</div>
+			</section>
+		)
+	}
+</Base>

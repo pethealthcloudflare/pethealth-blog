@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import PostCard from "../../components/PostCard.astro";
+import { SITE_NAME } from "../../consts";
+import { getPosts } from "../../lib/posts";
+
+const posts = await getPosts();
+---
+
+<Base
+	title={`Kiến thức chăm sóc chó mèo | ${SITE_NAME}`}
+	description="Bài viết về tiêm phòng, tiêu hóa, sơ cứu tại nhà và lưu trú cho chó mèo, được bác sĩ thú y PetHealth thẩm định."
+>
+	<section class="page-hero">
+		<div class="container">
+			<Crumbs items={[{ label: "Kiến thức" }]} />
+			<h1 class="heading-2">Kiến thức chăm sóc chó mèo</h1>
+			<p class="lead title-2">Lúc nào theo dõi ở nhà, lúc nào phải đưa bé đi khám ngay. Mọi bài đều có bác sĩ thẩm định.</p>
+		</div>
+	</section>
+	<section class="section" style="padding-top:0">
+		<div class="container">
+			{
+				posts.length > 0 ? (
+					<div class="grid grid--3">{posts.map((post) => <PostCard post={post} />)}</div>
+				) : (
+					<div class="empty">
+						<i class="ph ph-book-open" />
+						<h2 class="title-1">Chưa có bài viết nào</h2>
+						<p class="body-6 muted">Bài kiến thức đầu tiên sẽ hiện ở đây ngay khi được đăng.</p>
+					</div>
+				)
+			}
+		</div>
+	</section>
+</Base>

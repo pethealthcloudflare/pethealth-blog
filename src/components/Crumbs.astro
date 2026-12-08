@@ -1,0 +1,18 @@
+---
+interface Props {
+	items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+const trail = [{ label: "Trang chủ", href: "/" }, ...items];
+---
+
+<ol class="crumbs caption-2">
+	{
+		trail.map((c, i) => (
+			<>
+				{i > 0 && <li aria-hidden="true">/</li>}
+				<li>{c.href ? <a href={c.href}>{c.label}</a> : c.label}</li>
+			</>
+		))
+	}
+</ol>

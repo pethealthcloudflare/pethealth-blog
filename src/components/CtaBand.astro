@@ -1,0 +1,21 @@
+---
+import { HOTLINE, HOTLINE_TEL } from "../consts";
+
+interface Props {
+	title: string;
+	text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<section class="section--tight">
+	<div class="container">
+		<div class="band reveal">
+			<div style="display:flex;flex-direction:column;gap:12px">
+				<h2 class="heading-4">{title}</h2>
+				<p class="body-3 muted">{text}</p>
+			</div>
+			<a class="btn btn--ghost btn--lg button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call"></i>Gọi {HOTLINE} để đặt lịch</a>
+		</div>
+	</div>
+</section>

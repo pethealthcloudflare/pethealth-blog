@@ -1,0 +1,34 @@
+---
+import Logo from "./Logo.astro";
+import { BRANCH_COUNT, HOTLINE, HOTLINE_TEL, REGIONS, SITE_NAME } from "../consts";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+	<div class="container">
+		<div class="footer-grid">
+			<div style="display:flex;flex-direction:column;gap:12px">
+				<a class="brand title-2" href="/"><Logo /><span>PetHealth</span></a>
+				<p class="body-6 muted">Bệnh viện thú y với {BRANCH_COUNT} chi nhánh tại Hà Nội, các tỉnh phía Bắc và TP.HCM.</p>
+				<a class="text-link body-1" href={HOTLINE_TEL}><i class="ph ph-phone"></i>Hotline {HOTLINE}</a>
+			</div>
+			<div>
+				<p class="caption-3 muted" style="margin-bottom:12px">Chi nhánh</p>
+				<ul class="body-6">
+					{REGIONS.map((r) => <li><a href={`/chi-nhanh/#${r.id}`}>{r.name} ({r.branches.length})</a></li>)}
+				</ul>
+			</div>
+			<div>
+				<p class="caption-3 muted" style="margin-bottom:12px">Trang</p>
+				<ul class="body-6">
+					<li><a href="/dich-vu/">Dịch vụ</a></li>
+					<li><a href="/kien-thuc/">Kiến thức chăm sóc</a></li>
+					<li><a href="/dat-lich/">Đặt lịch khám</a></li>
+					<li><a href="/chinh-sach/">Chính sách bảo mật và điều khoản</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom caption-2 muted"><span>© {year} {SITE_NAME}</span><a href="/chinh-sach/">Chính sách bảo mật</a></div>
+	</div>
+</footer>
+<div class="call-bar"><a class="btn btn--primary button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call"></i>Gọi {HOTLINE} đặt lịch</a></div>

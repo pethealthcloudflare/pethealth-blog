@@ -1,0 +1,28 @@
+---
+import { vnDate } from "../consts";
+import { postUrl, type Post } from "../lib/posts";
+
+interface Props {
+	post: Post;
+}
+const { post } = Astro.props;
+const { title, description, tag, heroImage, pubDate } = post.data;
+---
+
+<a class="card post-card reveal" href={postUrl(post)}>
+	<div class="thumb">
+		{
+			heroImage ? (
+				<img src={heroImage} alt={title} loading="lazy" width="1080" height="1350" />
+			) : (
+				<div class="thumb-empty"><i class="ph ph-paw-print"></i></div>
+			)
+		}
+	</div>
+	<div class="post-meta">
+		<span class="tag caption-4">{tag}</span>
+		<h3 class="title-2">{title}</h3>
+		<p class="body-6 muted">{description}</p>
+		<span class="caption-2 muted">{vnDate(pubDate)}</span>
+	</div>
+</a>

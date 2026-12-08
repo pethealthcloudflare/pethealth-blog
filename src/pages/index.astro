@@ -1,0 +1,137 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Faq from "../components/Faq.astro";
+import PostCard from "../components/PostCard.astro";
+import { BRANCH_COUNT, HOTLINE, HOTLINE_TEL, REGION_COUNT, SITE_NAME } from "../consts";
+import { FAQ } from "../data/faq";
+import { SERVICES } from "../data/services";
+import { getPosts } from "../lib/posts";
+
+const latest = (await getPosts()).slice(0, 3);
+const faqSchema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+
+<Base
+	title={`${SITE_NAME} | Khám, tiêm phòng chó mèo tại ${BRANCH_COUNT} chi nhánh`}
+	description={`Khám, tiêm phòng, test nhanh Parvo, nội trú và lưu trú cho chó mèo tại ${BRANCH_COUNT} chi nhánh ở Hà Nội, các tỉnh phía Bắc và TP.HCM. Hotline ${HOTLINE}.`}
+	schema={faqSchema}
+>
+	<section class="hero">
+		<div class="container hero-grid">
+			<div class="hero-copy">
+				<p class="caption-3 eyebrow">Bệnh viện thú y PetHealth</p>
+				<h1 class="heading-1">Khám và tiêm phòng cho chó mèo<br />tại {BRANCH_COUNT} chi nhánh gần nhà</h1>
+				<p class="lead title-2">Bác sĩ khám trực tiếp, làm test nhanh khi cần và hẹn lịch tiêm theo từng bé. Có mặt ở Hà Nội, các tỉnh phía Bắc và TP.HCM.</p>
+				<div class="hero-actions">
+					<a class="btn btn--primary btn--lg button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call"></i>Gọi {HOTLINE} để đặt lịch</a>
+					<a class="text-link body-1" href="/chi-nhanh/">Tìm chi nhánh gần nhà<i class="ph ph-arrow-right"></i></a>
+				</div>
+				<ul class="proof caption-1">
+					<li><i class="ph ph-map-pin"></i>{REGION_COUNT["ha-noi"]} chi nhánh Hà Nội</li>
+					<li><i class="ph ph-map-pin"></i>{REGION_COUNT["cac-tinh"]} chi nhánh các tỉnh</li>
+					<li><i class="ph ph-map-pin"></i>{REGION_COUNT["tp-hcm"]} chi nhánh TP.HCM</li>
+				</ul>
+			</div>
+			<div class="hero-visual">
+				<img src="/static/img/og-23-chi-nhanh.png" alt="Bản đồ 23 chi nhánh Bệnh viện thú y PetHealth" width="1080" height="1350" fetchpriority="high" />
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="dich-vu">
+		<div class="container">
+			<div class="section-head reveal">
+				<p class="caption-3 eyebrow">Dịch vụ</p>
+				<h2 class="heading-3">Chăm sóc chó mèo từ mũi tiêm đầu đến ngày nằm viện</h2>
+			</div>
+			<div class="grid grid--3">
+				{
+					SERVICES.map((s) => (
+						<a class="card reveal" href={`/dich-vu/#${s.id}`} style="text-decoration:none">
+							<div class="icon-badge"><i class={`ph ${s.icon}`} /></div>
+							<h3 class="title-1">{s.name}</h3>
+							<p class="body-6 muted">{s.short}</p>
+							<span class="card-foot text-link body-4">Xem chi tiết<i class="ph ph-arrow-right" /></span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="tagline">
+		<div class="container">
+			<p class="heading-2" data-tagline>Bác sĩ khám kỹ trước mỗi mũi tiêm và báo rõ chi phí trước khi điều trị.</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-head reveal">
+				<p class="caption-3 eyebrow">Cách đặt lịch</p>
+				<h2 class="heading-3">Ba bước để bé được khám</h2>
+			</div>
+			<div class="grid grid--3 steps">
+				<div class="card step reveal">
+					<span class="step-num body-1">1</span>
+					<h3 class="title-1">Gọi hoặc nhắn chi nhánh</h3>
+					<p class="body-6 muted">Gọi {HOTLINE} hoặc số của chi nhánh gần nhà để hẹn giờ khám, tiêm.</p>
+				</div>
+				<div class="card step reveal">
+					<span class="step-num body-1">2</span>
+					<h3 class="title-1">Đưa bé đến khám</h3>
+					<p class="body-6 muted">Mang theo sổ tiêm và kể cho bác sĩ bé có dấu hiệu từ lúc nào, mấy lần.</p>
+				</div>
+				<div class="card step reveal">
+					<span class="step-num body-1">3</span>
+					<h3 class="title-1">Nhận dặn dò chăm ở nhà</h3>
+					<p class="body-6 muted">Bác sĩ tư vấn cách chăm sóc tiếp và hẹn ngày nhắc mũi sau trong sổ tiêm.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section--tight">
+		<div class="container">
+			<div class="band reveal">
+				<div style="display:flex;flex-direction:column;gap:12px">
+					<p class="caption-3" style="color:#cfe3c9">Kiến thức có bác sĩ thẩm định</p>
+					<h2 class="heading-4">Mọi bài kiến thức đều được BS.TY Bùi Thị Phượng Liên thẩm định</h2>
+					<p class="body-3 muted">Bài viết giúp chủ nuôi biết lúc nào theo dõi ở nhà, lúc nào phải đưa bé đi khám ngay.</p>
+				</div>
+				<a class="btn btn--ghost btn--lg button-md" href="/kien-thuc/"><i class="ph ph-book-open"></i>Đọc kiến thức</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-head reveal">
+				<p class="caption-3 eyebrow">Kiến thức mới</p>
+				<h2 class="heading-3">Chủ nuôi nên biết</h2>
+			</div>
+			<div class="grid grid--3">{latest.map((post) => <PostCard post={post} />)}</div>
+			<p style="margin-top:32px"><a class="text-link body-1" href="/kien-thuc/">Xem tất cả bài viết<i class="ph ph-arrow-right"></i></a></p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-head reveal">
+				<p class="caption-3 eyebrow">Câu hỏi thường gặp</p>
+				<h2 class="heading-3">Chủ nuôi hay hỏi</h2>
+			</div>
+			<Faq items={FAQ} />
+		</div>
+	</section>
+
+	<CtaBand
+		title="Bé có dấu hiệu lạ? Gọi bác sĩ ngay"
+		text="Chưa biết chi nhánh nào gần nhất, gọi hoặc nhắn tin cho PetHealth để được chỉ chi nhánh gần chủ nuôi nhất."
+	/>
+</Base>
