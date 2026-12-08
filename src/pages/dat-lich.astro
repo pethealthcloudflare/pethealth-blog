@@ -13,12 +13,12 @@ const needs = ["Khám bệnh", "Tiêm phòng", "Tắm và vệ sinh", "Lưu trú
 	<section class="page-hero">
 		<div class="container">
 			<Crumbs items={[{ label: "Đặt lịch khám" }]} />
-			<h1 class="heading-2">Đặt lịch khám cho bé</h1>
+			<h1 class="heading-2 hero-title">Đặt lịch khám cho bé</h1>
 			<p class="lead title-2">Điền vài thông tin, trang sẽ soạn sẵn nội dung và số của chi nhánh để chủ nuôi gọi hoặc nhắn tin xác nhận lịch.</p>
 		</div>
 	</section>
-	<section class="section" style="padding-top:0">
-		<div class="container" style="max-width:760px">
+	<section class="section section--flush-top">
+		<div class="container container--form">
 			<form class="form-card" id="booking-form" novalidate>
 				<div class="grid grid--2">
 					<div class="field" data-field="name">
@@ -81,7 +81,7 @@ const needs = ["Khám bệnh", "Tiêm phòng", "Tắm và vệ sinh", "Lưu trú
 				<button class="btn btn--primary btn--lg button-md" type="submit"><i class="ph ph-calendar-check"></i>Soạn lịch hẹn</button>
 				<p class="caption-2 muted">Trang này không gửi hay lưu thông tin của chủ nuôi. Lịch chỉ được giữ khi chi nhánh xác nhận qua điện thoại hoặc tin nhắn.</p>
 			</form>
-			<div class="result" id="booking-result" hidden aria-live="polite" style="margin-top:24px">
+			<div class="result" id="booking-result" hidden aria-live="polite">
 				<h2 class="heading-6">Nội dung đã soạn sẵn</h2>
 				<pre class="body-6"></pre>
 				<div class="actions">

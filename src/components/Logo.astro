@@ -1,3 +1,21 @@
-<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2d6a3a"></circle>
-<ellipse cx="32" cy="40" rx="11" ry="9" fill="#fff"></ellipse><circle cx="19" cy="27" r="5" fill="#fff"></circle><circle cx="27" cy="19" r="5" fill="#fff"></circle>
-<circle cx="37" cy="19" r="5" fill="#fff"></circle><circle cx="45" cy="27" r="5" fill="#fff"></circle></svg>
+---
+import { LOGO } from "../consts";
+
+interface Props {
+	/** Rendered size in pixels. */
+	size?: number;
+}
+const { size = 40 } = Astro.props;
+---
+
+<span class="logo" style={`--logo-size:${size}px`}>
+	<img
+		src={LOGO.small}
+		srcset={`${LOGO.small} 96w, ${LOGO.medium} 192w, ${LOGO.large} 384w`}
+		sizes={`${size}px`}
+		width={size}
+		height={size}
+		alt=""
+		decoding="async"
+	/>
+</span>

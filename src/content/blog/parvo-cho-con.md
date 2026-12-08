@@ -6,6 +6,7 @@ tag: "Chó con"
 heroImage: "/static/img/blog/parvo-cho-con.png"
 reviewer: "BS.TY Bùi Thị Phượng Liên (bác sĩ chuyên khoa)"
 source: "sources/pethealth/cho-dang/2026-12-04-parvo-cho-con/bai-goc.md"
+featured: true
 ---
 Có 3 việc nên làm ngay. Mùa lạnh là thời điểm Parvo (bệnh truyền nhiễm do virus parvo ở chó) thường tăng, và chó con 6–20 tuần tuổi chưa tiêm đủ mũi là nhóm có nguy cơ cao.
 

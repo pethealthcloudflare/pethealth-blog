@@ -13,21 +13,21 @@ import { SERVICES } from "../data/services";
 	<section class="page-hero">
 		<div class="container">
 			<Crumbs items={[{ label: "Dịch vụ" }]} />
-			<h1 class="heading-2">Dịch vụ cho chó mèo<br />tại PetHealth</h1>
+			<h1 class="heading-2 hero-title">Dịch vụ cho chó mèo<br />tại PetHealth</h1>
 			<p class="lead title-2">Khám, tiêm phòng, test nhanh, nội trú, lưu trú và tắm vệ sinh. Gọi chi nhánh trước để được hẹn giờ.</p>
 		</div>
 	</section>
-	<section class="section" style="padding-top:0">
+	<section class="section section--flush-top">
 		<div class="container">
 			<div class="grid grid--2">
 				{
 					SERVICES.map((s) => (
-						<article class="card reveal" id={s.id} style="scroll-margin-top:112px">
+						<article class="card reveal" id={s.id}>
 							<div class="icon-badge"><i class={`ph ${s.icon}`} /></div>
 							<h2 class="heading-5">{s.name}</h2>
 							<p class="body-3 muted">{s.short}</p>
-							<div class="article-body" style="font-size:1rem;line-height:1.5rem">
-								<ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+							<div class="service-points">
+								<ul class="checklist body-5">{s.points.map((p) => <li>{p}</li>)}</ul>
 							</div>
 							{s.link && (
 								<a class="text-link body-1" href={s.link.href} target="_blank" rel="noopener">

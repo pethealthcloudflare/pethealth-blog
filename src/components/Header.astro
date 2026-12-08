@@ -13,17 +13,30 @@ const mobile = [...NAV, { href: "/dat-lich/", label: "Đặt lịch khám" }];
 ---
 
 <a class="skip-link body-4" href="#main">Bỏ qua, đến nội dung chính</a>
-<div class="nav-wrap">
-	<nav class="nav" aria-label="Điều hướng chính">
-		<a class="brand title-2" href="/" aria-label="PetHealth, về trang chủ"><Logo /><span>PetHealth</span></a>
-		<ul class="nav-links">
-			{NAV.map((n) => <li><a class="title-4" href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}
-		</ul>
-		<a class="btn btn--primary button-sm" href="/dat-lich/" aria-current={current("/dat-lich/")}>Đặt lịch khám</a>
-		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu"><span></span><span></span></button>
-	</nav>
-</div>
+<header class="site-header">
+	<div class="container">
+		<nav class="nav" aria-label="Điều hướng chính">
+			<a class="brand" href="/" aria-label="PetHealth, về trang chủ"><Logo /><span class="brand-name">PetHealth</span></a>
+			<ul class="nav-links">
+				{NAV.map((n) => <li><a class="title-4" href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}
+			</ul>
+			<div class="nav-actions">
+				<a class="btn btn--primary button-sm nav-cta" href="/dat-lich/" aria-current={current("/dat-lich/")}>
+					<i class="ph ph-calendar-check" aria-hidden="true"></i>Đặt lịch khám
+				</a>
+				<button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu">
+					<span></span><span></span>
+				</button>
+				<button class="icon-btn theme-toggle" type="button" aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng hoặc tối">
+					<i class="ph ph-moon" aria-hidden="true"></i><i class="ph ph-sun" aria-hidden="true"></i>
+				</button>
+			</div>
+		</nav>
+	</div>
+</header>
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-	{mobile.map((n) => <a class="heading-4" href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
-	<a class="btn btn--primary btn--lg button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call"></i>Gọi {HOTLINE}</a>
+	{mobile.map((n) => <a class="menu-link heading-4" href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+	<div class="menu-actions">
+		<a class="btn btn--primary btn--lg button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call" aria-hidden="true"></i>Gọi {HOTLINE}</a>
+	</div>
 </div>

@@ -12,6 +12,7 @@ Cần Node.js 22 trở lên.
 npm install
 npm run dev       # xem trước tại http://localhost:4321
 npm run build     # dựng site vào dist/
+npm run check     # dựng site, kiểm tra TypeScript và chạy thử bước deploy
 npm run preview   # dựng rồi chạy thử đúng như trên Cloudflare
 ```
 
@@ -38,17 +39,46 @@ reviewer: "BS.TY Bùi Thị Phượng Liên (bác sĩ chuyên khoa)"
 > Ô ghi chú màu vàng
 ```
 
-- Bắt buộc: `title`, `description`, `pubDate`, `tag`. Không bắt buộc: `heroImage`, `reviewer`, `updatedDate`, `source`.
+- Bắt buộc: `title`, `description`, `pubDate`, `tag`. Không bắt buộc: `heroImage`, `reviewer`, `updatedDate`, `source`, `featured`.
+- Thêm `featured: true` để bài lên ô "Bài nổi bật" ở đầu trang chủ. Nhiều bài cùng bật thì lấy bài mới nhất trong số đó, không bài nào bật thì lấy bài mới nhất.
 - Thêm `draft: true` để giữ bài ở dạng nháp, chưa hiện lên site.
 - Giá trị có dấu hai chấm hoặc dấu hỏi thì để trong ngoặc kép như ví dụ.
 - Muốn chèn thành phần đặc biệt vào bài thì dùng file `.mdx`.
+
+### Ảnh bìa
+
+- Ảnh bìa dọc tỉ lệ 4:5. Đặt thêm một bản `.webp` cùng tên, cỡ 720x900, cạnh file PNG (ví dụ `cho-con-bi-ho.webp` cạnh `cho-con-bi-ho.png`). Site tự dùng bản webp nhẹ hơn để hiển thị, còn file PNG giữ làm ảnh khi chia sẻ lên Facebook hay Zalo.
+- Không có bản webp thì site dùng thẳng file PNG, vẫn chạy bình thường.
+
+### Chủ đề
+
+Chủ đề lấy từ trường `tag`. Màu, biểu tượng và đường dẫn lọc của từng chủ đề nằm ở `src/data/topics.ts`. Một `tag` mới chưa có trong file này vẫn hiện được, chỉ dùng màu xanh và biểu tượng bàn chân mặc định.
 
 ## Sửa nội dung khác
 
 - **Chi nhánh, hotline:** `src/data/branches.json`. Số chi nhánh, footer, danh sách đặt lịch và bộ lọc chi nhánh tự cập nhật theo file này.
 - **Dịch vụ:** `src/data/services.ts`. **Câu hỏi thường gặp:** `src/data/faq.ts`.
-- **Giao diện:** `src/styles/global.css`, `src/components/`, `src/layouts/Base.astro`. **Các trang:** `src/pages/`.
+- **Mạng xã hội:** `SOCIAL` trong `src/consts.ts` (Facebook, TikTok, pethealth.vn). Hiện ở footer và trong dữ liệu có cấu trúc cho Google.
+- **Logo:** `public/static/img/logo-pethealth-{96,192,384}.png`, khai báo ở `LOGO` trong `src/consts.ts`. Biểu tượng tab là `public/favicon-64.png` và `public/apple-touch-icon.png`.
+- **Giao diện:** `src/styles/global.css`, `src/components/`, `src/layouts/Base.astro`, `src/scripts/main.js`. **Các trang:** `src/pages/`.
 - **Địa chỉ website:** `SITE_URL` trong `astro.config.mjs`, dùng cho link chuẩn, ảnh chia sẻ, RSS và sitemap. Đổi khi gắn tên miền riêng.
+
+## Phông chữ
+
+- Tiêu đề và chữ nhấn dùng iCiel Cadena, file `public/fonts/icielcadena.woff2`. Đây là phông thương mại của Latinotype, cần giấy phép dùng trên web trước khi chạy chính thức.
+- Nội dung dùng SF Pro theo phông hệ thống: máy Apple hiện đúng SF Pro, máy khác dùng Be Vietnam Pro (tải từ Google Fonts). SF Pro không được phép nhúng vào website nên site không kèm file của nó.
+- Đổi phông ở `--font-display` và `--font-body` đầu file `src/styles/global.css`.
+
+## Giao diện sáng và tối
+
+- Mặc định tự đổi theo giờ trên máy người xem: sáng từ 06:00, tối từ 18:00.
+- Nút ở góc trên bên phải đổi tạm sang giao diện kia đến mốc giờ kế tiếp, sau đó lại tự động.
+- Mục "Giao diện" ở footer cho chọn Tự động, cố định Sáng hoặc cố định Tối. Lựa chọn lưu trong trình duyệt của người xem.
+- Xem thử theo giờ: thêm `?gio=20` vào cuối đường dẫn để xem như lúc 20:00, `?gio=off` để quay về giờ thật.
+
+## Lưu ảnh ở đâu
+
+Ảnh hiện nằm trong repo ở `public/static/img/` và đi cùng mỗi lần deploy, hợp với số ảnh của một blog. Giới hạn của Cloudflare Workers là 20.000 file và 25 MiB mỗi file. Khi ảnh nhiều lên (album, video ngắn) thì chuyển sang Cloudflare R2 gắn tên miền riêng, xem [bảng giá R2](https://developers.cloudflare.com/r2/pricing/) và [giới hạn Workers](https://developers.cloudflare.com/workers/platform/limits/).
 
 ## Đưa lên Cloudflare
 

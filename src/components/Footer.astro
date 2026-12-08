@@ -1,34 +1,58 @@
 ---
 import Logo from "./Logo.astro";
-import { BRANCH_COUNT, HOTLINE, HOTLINE_TEL, REGIONS, SITE_NAME } from "../consts";
+import { BRANCH_COUNT, HOTLINE, HOTLINE_TEL, REGIONS, SITE_NAME, SOCIAL } from "../consts";
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
 	<div class="container">
 		<div class="footer-grid">
-			<div style="display:flex;flex-direction:column;gap:12px">
-				<a class="brand title-2" href="/"><Logo /><span>PetHealth</span></a>
-				<p class="body-6 muted">Bệnh viện thú y với {BRANCH_COUNT} chi nhánh tại Hà Nội, các tỉnh phía Bắc và TP.HCM.</p>
-				<a class="text-link body-1" href={HOTLINE_TEL}><i class="ph ph-phone"></i>Hotline {HOTLINE}</a>
+			<div class="footer-brand">
+				<a class="brand" href="/" aria-label="PetHealth, về trang chủ"><Logo size={48} /><span class="brand-name">PetHealth</span></a>
+				<p class="body-5 muted">Bệnh viện thú y với {BRANCH_COUNT} chi nhánh tại Hà Nội, các tỉnh phía Bắc và TP.HCM.</p>
+				<a class="hotline" href={HOTLINE_TEL}><i class="ph ph-phone" aria-hidden="true"></i>{HOTLINE}</a>
+				<ul class="social" aria-label="PetHealth trên mạng xã hội">
+					{
+						SOCIAL.map((s) => (
+							<li>
+								<a href={s.href} target="_blank" rel="noopener me">
+									<i class={`ph ${s.icon}`} aria-hidden="true" />
+									{s.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
 			</div>
 			<div>
-				<p class="caption-3 muted" style="margin-bottom:12px">Chi nhánh</p>
-				<ul class="body-6">
+				<p class="footer-title caption-3 muted">Chi nhánh</p>
+				<ul class="body-5">
 					{REGIONS.map((r) => <li><a href={`/chi-nhanh/#${r.id}`}>{r.name} ({r.branches.length})</a></li>)}
 				</ul>
 			</div>
 			<div>
-				<p class="caption-3 muted" style="margin-bottom:12px">Trang</p>
-				<ul class="body-6">
-					<li><a href="/dich-vu/">Dịch vụ</a></li>
+				<p class="footer-title caption-3 muted">Trang</p>
+				<ul class="body-5">
 					<li><a href="/kien-thuc/">Kiến thức chăm sóc</a></li>
+					<li><a href="/dich-vu/">Dịch vụ</a></li>
 					<li><a href="/dat-lich/">Đặt lịch khám</a></li>
-					<li><a href="/chinh-sach/">Chính sách bảo mật và điều khoản</a></li>
+					<li><a href="/rss.xml">Theo dõi bài mới qua RSS</a></li>
 				</ul>
 			</div>
+			<div class="theme-pref">
+				<p class="footer-title caption-3 muted">Giao diện</p>
+				<div class="segmented" role="group" aria-label="Chọn giao diện" data-theme-pref>
+					<button type="button" value="auto" aria-pressed="true"><i class="ph ph-clock-clockwise" aria-hidden="true"></i>Tự động</button>
+					<button type="button" value="light" aria-pressed="false"><i class="ph ph-sun" aria-hidden="true"></i>Sáng</button>
+					<button type="button" value="dark" aria-pressed="false"><i class="ph ph-moon" aria-hidden="true"></i>Tối</button>
+				</div>
+				<p class="theme-note caption-1" data-theme-note>Sáng từ 06:00, tối từ 18:00 theo giờ trên máy của bạn.</p>
+			</div>
 		</div>
-		<div class="footer-bottom caption-2 muted"><span>© {year} {SITE_NAME}</span><a href="/chinh-sach/">Chính sách bảo mật</a></div>
+		<div class="footer-bottom caption-1">
+			<span>© {year} {SITE_NAME}</span>
+			<a href="/chinh-sach/">Chính sách bảo mật và điều khoản</a>
+		</div>
 	</div>
 </footer>
-<div class="call-bar"><a class="btn btn--primary button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call"></i>Gọi {HOTLINE} đặt lịch</a></div>
+<div class="call-bar"><a class="btn btn--primary btn--lg button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call" aria-hidden="true"></i>Gọi {HOTLINE} đặt lịch</a></div>

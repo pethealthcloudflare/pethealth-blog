@@ -24,13 +24,13 @@ const schema = {
 	<section class="page-hero">
 		<div class="container">
 			<Crumbs items={[{ label: "Chi nhánh" }]} />
-			<h1 class="heading-2">{BRANCH_COUNT} chi nhánh PetHealth<br />để chủ nuôi chọn nơi gần nhà</h1>
+			<h1 class="heading-2 hero-title">{BRANCH_COUNT} chi nhánh PetHealth<br />để chủ nuôi chọn nơi gần nhà</h1>
 			<p class="lead title-2">Chọn khu vực hoặc gõ tên quận, đường để tìm nhanh. Chưa biết chi nhánh nào gần nhất, gọi {HOTLINE}.</p>
 		</div>
 	</section>
-	<section class="section" style="padding-top:0">
+	<section class="section section--flush-top">
 		<div class="container">
-			<div class="filters" data-branch-finder>
+			<div class="finder" data-branch-finder>
 				<button class="chip body-4" type="button" data-filter="all" aria-pressed="true">Tất cả ({BRANCH_COUNT})</button>
 				{
 					REGIONS.map((r) => (
@@ -39,15 +39,15 @@ const schema = {
 						</button>
 					))
 				}
-				<label class="search body-6">
-					<i class="ph ph-magnifying-glass"></i>
+				<label class="search-box search-box--sm">
+					<i class="ph ph-magnifying-glass" aria-hidden="true"></i>
 					<input type="search" placeholder="Tìm theo quận, đường, tỉnh" aria-label="Tìm chi nhánh theo quận, đường, tỉnh" />
 				</label>
 			</div>
 			{
 				REGIONS.map((r) => (
-					<section class="region" data-region={r.id} id={r.id} style="scroll-margin-top:112px">
-						<h2 class="heading-4">
+					<section class="region" data-region={r.id} id={r.id}>
+						<h2 class="heading-4 region-title">
 							{r.name}
 							<span class="caption-1 muted">{r.branches.length} chi nhánh</span>
 						</h2>
