@@ -1,0 +1,180 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import PostCard from "../../components/PostCard.astro";
+import { BRANCH_COUNT, HOTLINE, HOTLINE_TEL, LOGO, SITE_NAME, SOCIAL, slugify, vnDate } from "../../consts";
+import { topicOf } from "../../data/topics";
+import { coverWebp, getPosts, shareImage, postUrl, readMinutes, type Post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post) => {
+		// Same topic first, then the newest of the rest.
+		const same = posts.filter((o) => o.id !== post.id && o.data.tag === post.data.tag);
+		const rest = posts.filter((o) => o.id !== post.id && o.data.tag !== post.data.tag);
+		return { params: { slug: post.id }, props: { post, others: [...same, ...rest].slice(0, 4) } };
+	});
+}
+
+interface Props {
+	post: Post;
+	others: Post[];
+}
+
+const { post, others } = Astro.props;
+const { title, description, tag, heroImage, reviewer, pubDate, updatedDate } = post.data;
+const { Content } = await render(post);
+const topic = topicOf(tag);
+const topicSlug = topic.slug || slugify(tag);
+const webp = coverWebp(heroImage);
+const ogImage = shareImage(heroImage) ?? heroImage;
+const url = new URL(postUrl(post), Astro.site).href;
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+const orgId = new URL("/#org", Astro.site).href;
+const schema = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Organization",
+			"@id": orgId,
+			name: SITE_NAME,
+			url: new URL("/", Astro.site).href,
+			logo: new URL(LOGO.large, Astro.site).href,
+			telephone: HOTLINE,
+			sameAs: SOCIAL.map((s) => s.href),
+		},
+		{
+			"@type": "BlogPosting",
+			headline: title,
+			description,
+			...(heroImage ? { image: new URL(heroImage, Astro.site).href } : {}),
+			datePublished: isoDate(pubDate),
+			dateModified: isoDate(updatedDate ?? pubDate),
+			inLanguage: "vi",
+			articleSection: tag,
+			mainEntityOfPage: url,
+			author: { "@id": orgId },
+			publisher: { "@id": orgId },
+		},
+		{
+			"@type": "WebPage",
+			"@id": url,
+			url,
+			name: title,
+			inLanguage: "vi",
+			...(reviewer ? { reviewedBy: { "@type": "Person", name: reviewer } } : {}),
+		},
+		{
+			"@type": "BreadcrumbList",
+			itemListElement: [
+				{ "@type": "ListItem", position: 1, name: "Trang chủ", item: new URL("/", Astro.site).href },
+				{ "@type": "ListItem", position: 2, name: "Kiến thức", item: new URL("/kien-thuc/", Astro.site).href },
+				{ "@type": "ListItem", position: 3, name: title, item: url },
+			],
+		},
+	],
+};
+---
+
+<Base title={`${title} | PetHealth`} description={description} image={ogImage} ogType="article" schema={schema}>
+	<div class="progress" aria-hidden="true"><span data-progress></span></div>
+	<header class="container post-head">
+		<div class="post-head__text">
+			<Crumbs items={[{ label: "Kiến thức", href: "/kien-thuc/" }]} />
+			<a class={`tag tone-${topic.tone}`} href={`/kien-thuc/?chu-de=${topicSlug}`}>{tag}</a>
+			<h1 class="heading-3 hero-title">{title}</h1>
+			<p class="lead title-2">{description}</p>
+			<p class="post-meta">
+				<time datetime={isoDate(pubDate)}>{vnDate(pubDate)}</time>
+				{
+					updatedDate && (
+						<span>
+							Cập nhật <time datetime={isoDate(updatedDate)}>{vnDate(updatedDate)}</time>
+						</span>
+					)
+				}
+				<span>{readMinutes(post)} phút đọc</span>
+			</p>
+			{
+				reviewer && (
+					<p class="reviewed body-5">
+						<i class="ph ph-seal-check" aria-hidden="true" />
+						<span>
+							Nội dung được <strong>{reviewer}</strong>, PetHealth thẩm định.
+						</span>
+					</p>
+				)
+			}
+		</div>
+		{
+			heroImage && (
+				<div class="post-cover">
+					<picture>
+						{webp && <source srcset={webp} type="image/webp" />}
+						<img src={heroImage} alt="" width="1200" height="900" fetchpriority="high" decoding="async" />
+					</picture>
+					<span class="stamp stamp--lg" aria-hidden="true">
+						<img src={LOGO.small} alt="" width="96" height="96" decoding="async" />
+					</span>
+				</div>
+			)
+		}
+	</header>
+
+	<div class="container post-layout">
+		<div>
+			<article class="article-body">
+				<Content />
+			</article>
+			<div class="post-end">
+				<div class="share" role="group" aria-label="Chia sẻ bài viết">
+					<button class="btn btn--ghost button-sm" type="button" data-share={url} hidden>
+						<i class="ph ph-share-network" aria-hidden="true"></i>Chia sẻ
+					</button>
+					<a class="btn btn--ghost button-sm" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener">
+						<i class="ph ph-facebook-logo" aria-hidden="true"></i>Chia sẻ lên Facebook
+					</a>
+					<button class="btn btn--ghost button-sm" type="button" data-copy-link={url}>
+						<i class="ph ph-link" aria-hidden="true"></i>Sao chép đường dẫn
+					</button>
+				</div>
+				<a class="text-link body-1" href="/kien-thuc/"><i class="ph ph-arrow-left" aria-hidden="true"></i>Về trang Kiến thức</a>
+			</div>
+		</div>
+		<aside class="post-aside" aria-label="Liên hệ bác sĩ">
+			<div class="aside-card">
+				<span class="icon-badge"><i class="ph ph-stethoscope" aria-hidden="true"></i></span>
+				<h2 class="heading-6">Bé có dấu hiệu lạ?</h2>
+				<p class="body-5 muted">Gọi bác sĩ để được tư vấn và chỉ chi nhánh gần nhà.</p>
+				<a class="btn btn--primary button-sm" href={HOTLINE_TEL}><i class="ph ph-phone-call" aria-hidden="true"></i>Gọi {HOTLINE}</a>
+				<a class="text-link body-4" href="/chi-nhanh/">Xem {BRANCH_COUNT} chi nhánh<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+			</div>
+		</aside>
+	</div>
+
+	{
+		others.length > 0 && (
+			<section class="section section--flush-top" aria-labelledby="bai-khac">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<h2 class="heading-4" id="bai-khac">
+								Bài viết khác
+							</h2>
+						</div>
+						<a class="text-link body-1" href="/kien-thuc/">
+							Xem tất cả
+							<i class="ph ph-arrow-right" aria-hidden="true" />
+						</a>
+					</div>
+					<div class="post-grid">
+						{others.map((o) => (
+							<PostCard post={o} />
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+</Base>

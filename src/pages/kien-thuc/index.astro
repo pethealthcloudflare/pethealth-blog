@@ -1,0 +1,78 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import PostCard from "../../components/PostCard.astro";
+import { HOTLINE, HOTLINE_TEL, SITE_NAME } from "../../consts";
+import { getPosts, topicCounts } from "../../lib/posts";
+
+const posts = await getPosts();
+const topics = topicCounts(posts);
+---
+
+<Base
+	title={`Kiến thức chăm sóc chó mèo | ${SITE_NAME}`}
+	description="Bài viết về tiêm phòng, tiêu hóa, sơ cứu tại nhà và lưu trú cho chó mèo, được bác sĩ thú y PetHealth thẩm định."
+>
+	<section class="page-hero">
+		<div class="container">
+			<Crumbs items={[{ label: "Kiến thức" }]} />
+			<h1 class="heading-2 hero-title">Kiến thức chăm sóc chó mèo</h1>
+			<p class="lead title-2">Lúc nào theo dõi ở nhà, lúc nào phải đưa bé đi khám ngay. Mọi bài đều có bác sĩ thẩm định.</p>
+		</div>
+	</section>
+	<section class="section section--flush-top">
+		<div class="container">
+			{
+				posts.length > 0 ? (
+					<>
+						<div class="filter-bar" data-post-filter data-sync-url>
+							<div class="chips" role="group" aria-label="Lọc bài theo chủ đề">
+								<button class="chip" type="button" data-topic="all" data-label="Tất cả" aria-pressed="true">
+									Tất cả ({posts.length})
+								</button>
+								{topics.map((t) => (
+									<button class="chip" type="button" data-topic={t.slug} data-label={t.tag} aria-pressed="false">
+										{t.tag} ({t.count})
+									</button>
+								))}
+							</div>
+							<form class="search-box search-box--sm" action="/kien-thuc/" method="get" role="search">
+								<i class="ph ph-magnifying-glass" aria-hidden="true" />
+								<label class="sr-only" for="q">
+									Tìm bài viết
+								</label>
+								<input id="q" type="search" name="q" placeholder="Tìm: nôn, Parvo, gửi Tết" data-post-search />
+							</form>
+						</div>
+						<p class="filter-note caption-1" data-filter-note aria-live="polite" />
+						<div class="post-grid" data-post-list>
+							{posts.map((post) => (
+								<PostCard post={post} level="h2" />
+							))}
+						</div>
+						<div class="empty" data-filter-empty hidden>
+							<i class="ph ph-magnifying-glass" aria-hidden="true" />
+							<h2 class="title-1">Chưa có bài khớp</h2>
+							<p class="body-5 muted">Thử từ khóa ngắn hơn hoặc chọn chủ đề khác. Bé đang có dấu hiệu lạ thì gọi {HOTLINE} để hỏi bác sĩ.</p>
+							<div class="actions">
+								<button class="btn btn--ghost button-sm" type="button" data-filter-reset>
+									Xem tất cả bài
+								</button>
+								<a class="btn btn--primary button-sm" href={HOTLINE_TEL}>
+									<i class="ph ph-phone-call" aria-hidden="true" />
+									Gọi {HOTLINE}
+								</a>
+							</div>
+						</div>
+					</>
+				) : (
+					<div class="empty">
+						<i class="ph ph-book-open" aria-hidden="true" />
+						<h2 class="title-1">Chưa có bài viết nào</h2>
+						<p class="body-5 muted">Bài kiến thức đầu tiên sẽ hiện ở đây ngay khi được đăng.</p>
+					</div>
+				)
+			}
+		</div>
+	</section>
+</Base>

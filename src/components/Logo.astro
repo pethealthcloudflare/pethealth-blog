@@ -1,0 +1,21 @@
+---
+import { LOGO } from "../consts";
+
+interface Props {
+	/** Rendered size in pixels. */
+	size?: number;
+}
+const { size = 40 } = Astro.props;
+---
+
+<span class="logo" style={`--logo-size:${size}px`}>
+	<img
+		src={LOGO.small}
+		srcset={`${LOGO.small} 96w, ${LOGO.medium} 192w, ${LOGO.large} 384w`}
+		sizes={`${size}px`}
+		width={size}
+		height={size}
+		alt=""
+		decoding="async"
+	/>
+</span>

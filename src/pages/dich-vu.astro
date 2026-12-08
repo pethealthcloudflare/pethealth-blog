@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE_NAME } from "../consts";
+import { SERVICES } from "../data/services";
+---
+
+<Base
+	title={`Dịch vụ | ${SITE_NAME}`}
+	description="Khám và tư vấn, tiêm phòng, test nhanh Parvo, nội trú điều trị, lưu trú dịp Tết, tắm vệ sinh 6 bước cho chó mèo tại PetHealth."
+>
+	<section class="page-hero">
+		<div class="container">
+			<Crumbs items={[{ label: "Dịch vụ" }]} />
+			<h1 class="heading-2 hero-title">Dịch vụ cho chó mèo<br />tại PetHealth</h1>
+			<p class="lead title-2">Khám, tiêm phòng, test nhanh, nội trú, lưu trú và tắm vệ sinh. Gọi chi nhánh trước để được hẹn giờ.</p>
+		</div>
+	</section>
+	<section class="section section--flush-top">
+		<div class="container">
+			<div class="grid grid--2">
+				{
+					SERVICES.map((s) => (
+						<article class="card reveal" id={s.id}>
+							<div class="icon-badge"><i class={`ph ${s.icon}`} /></div>
+							<h2 class="heading-5">{s.name}</h2>
+							<p class="body-3 muted">{s.short}</p>
+							<div class="service-points">
+								<ul class="checklist body-5">{s.points.map((p) => <li>{p}</li>)}</ul>
+							</div>
+							{s.link && (
+								<a class="text-link body-1" href={s.link.href} target="_blank" rel="noopener">
+									{s.link.label}
+									<i class="ph ph-arrow-up-right" />
+								</a>
+							)}
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+	<CtaBand title="Cần hỏi giá hoặc lịch trống?" text="Giá và lịch từng dịch vụ khác nhau theo chi nhánh, gọi trước để được báo cụ thể." />
+</Base>

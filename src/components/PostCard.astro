@@ -1,0 +1,82 @@
+---
+import { LOGO, slugify, vnDate } from "../consts";
+import { topicOf } from "../data/topics";
+import { coverWebp, postUrl, readMinutes, searchIndex, type Post } from "../lib/posts";
+
+interface Props {
+	post: Post;
+	/** Larger card, used for the featured post in the home hero. */
+	feature?: boolean;
+	/** Short label on the cover, for example "Nổi bật tháng 12". */
+	badge?: string;
+	/** Load the cover right away. Only for a card in the first screen. */
+	eager?: boolean;
+	/** Hidden until a topic filter asks for it, for the post the hero already shows. */
+	defaultHidden?: boolean;
+	level?: "h2" | "h3";
+}
+
+const { post, feature = false, badge, eager = false, defaultHidden = false, level = "h3" } = Astro.props;
+const { title, description, tag, heroImage, pubDate } = post.data;
+const topic = topicOf(tag);
+const topicSlug = topic.slug || slugify(tag);
+const webp = coverWebp(heroImage);
+const Heading = level;
+---
+
+<article
+	class:list={["post-card", eager ? "rise" : "reveal", { "post-card--feature": feature }]}
+	style={eager ? "--i:2" : undefined}
+	data-post
+	data-topic={topicSlug}
+	data-search={searchIndex(post)}
+	data-default-hidden={defaultHidden ? "" : undefined}
+	hidden={defaultHidden}
+>
+	<div class="post-card__media">
+		{
+			heroImage ? (
+				<picture>
+					{webp && <source srcset={webp} type="image/webp" />}
+					<img
+						src={heroImage}
+						alt=""
+						width="1200"
+						height="900"
+						loading={eager ? "eager" : "lazy"}
+						decoding="async"
+						fetchpriority={eager ? "high" : undefined}
+					/>
+				</picture>
+			) : (
+				<div class="post-card__empty">
+					<i class="ph ph-paw-print" aria-hidden="true" />
+				</div>
+			)
+		}
+		{
+			heroImage && (
+				<span class="stamp" aria-hidden="true">
+					<img src={LOGO.small} alt="" width="96" height="96" loading="lazy" decoding="async" />
+				</span>
+			)
+		}
+		{
+			badge && (
+				<span class="post-card__badge">
+					<i class="ph ph-seal-check" aria-hidden="true" />
+					{badge}
+				</span>
+			)
+		}
+	</div>
+	<div class="post-card__body">
+		<p class="post-meta">
+			<a class={`tag tone-${topic.tone}`} href={`/kien-thuc/?chu-de=${topicSlug}`}>{tag}</a>
+			<span>{readMinutes(post)} phút đọc</span>
+		</p>
+		<Heading class="post-card__title heading-6"><a href={postUrl(post)}>{title}</a></Heading>
+		<p class="post-card__desc body-5">{description}</p>
+		<p class="post-meta"><time datetime={pubDate.toISOString().slice(0, 10)}>{vnDate(pubDate)}</time></p>
+	</div>
+</article>

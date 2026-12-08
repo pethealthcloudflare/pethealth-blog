@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { BRANCH_COUNT, HOTLINE, REGIONS, SITE_NAME, mapsUrl, tel } from "../consts";
+
+const schema = {
+	"@context": "https://schema.org",
+	"@graph": REGIONS.flatMap((r) =>
+		r.branches.map((b) => ({
+			"@type": "VeterinaryCare",
+			name: `PetHealth ${b.name}`,
+			telephone: b.phone,
+			address: { "@type": "PostalAddress", streetAddress: b.address, addressLocality: b.city, addressCountry: "VN" },
+		})),
+	),
+};
+---
+
+<Base
+	title={`${BRANCH_COUNT} chi nhánh | ${SITE_NAME}`}
+	description={`Địa chỉ, số điện thoại ${BRANCH_COUNT} chi nhánh PetHealth tại Hà Nội, các tỉnh phía Bắc và TP.HCM. Gọi chi nhánh hoặc mở chỉ đường.`}
+	schema={schema}
+>
+	<section class="page-hero">
+		<div class="container">
+			<Crumbs items={[{ label: "Chi nhánh" }]} />
+			<h1 class="heading-2 hero-title">{BRANCH_COUNT} chi nhánh PetHealth<br />để chủ nuôi chọn nơi gần nhà</h1>
+			<p class="lead title-2">Chọn khu vực hoặc gõ tên quận, đường để tìm nhanh. Chưa biết chi nhánh nào gần nhất, gọi {HOTLINE}.</p>
+		</div>
+	</section>
+	<section class="section section--flush-top">
+		<div class="container">
+			<div class="finder" data-branch-finder>
+				<button class="chip body-4" type="button" data-filter="all" aria-pressed="true">Tất cả ({BRANCH_COUNT})</button>
+				{
+					REGIONS.map((r) => (
+						<button class="chip body-4" type="button" data-filter={r.id} aria-pressed="false">
+							{r.name} ({r.branches.length})
+						</button>
+					))
+				}
+				<label class="search-box search-box--sm">
+					<i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+					<input type="search" placeholder="Tìm theo quận, đường, tỉnh" aria-label="Tìm chi nhánh theo quận, đường, tỉnh" />
+				</label>
+			</div>
+			{
+				REGIONS.map((r) => (
+					<section class="region" data-region={r.id} id={r.id}>
+						<h2 class="heading-4 region-title">
+							{r.name}
+							<span class="caption-1 muted">{r.branches.length} chi nhánh</span>
+						</h2>
+						<div class="grid grid--3">
+							{r.branches.map((b) => (
+								<article class="card branch" data-branch={`${b.name} ${b.address} ${b.city}`}>
+									<h3 class="title-1">PetHealth {b.name}</h3>
+									<p class="body-6 muted">
+										<i class="ph ph-map-pin" /> {b.address}, {b.city}
+									</p>
+									<p class="body-1">
+										<a class="text-link" href={tel(b.phone)}>
+											<i class="ph ph-phone" />
+											{b.phone}
+										</a>
+									</p>
+									<div class="actions">
+										<a class="btn btn--primary button-sm" href={tel(b.phone)}>
+											<i class="ph ph-phone-call" />
+											Gọi chi nhánh
+										</a>
+										<a class="btn btn--ghost button-sm" href={mapsUrl(b)} target="_blank" rel="noopener">
+											<i class="ph ph-navigation-arrow" />
+											Chỉ đường
+										</a>
+									</div>
+								</article>
+							))}
+						</div>
+					</section>
+				))
+			}
+			<div class="empty" id="branch-empty" hidden>
+				<i class="ph ph-map-trifold"></i>
+				<h2 class="title-1">Chưa thấy chi nhánh khớp</h2>
+				<p class="body-6 muted">Thử gõ tên quận hoặc tỉnh khác, hoặc gọi {HOTLINE} để được chỉ chi nhánh gần nhất.</p>
+				<button class="btn btn--ghost button-sm" type="button" id="branch-reset">Xem tất cả chi nhánh</button>
+			</div>
+		</div>
+	</section>
+</Base>

@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { HOTLINE, REGIONS, SITE_NAME, slugify, tel } from "../consts";
+
+const needs = ["Khám bệnh", "Tiêm phòng", "Tắm và vệ sinh", "Lưu trú", "Khác"];
+---
+
+<Base
+	title={`Đặt lịch khám | ${SITE_NAME}`}
+	description={`Soạn nhanh lịch hẹn khám, tiêm phòng, tắm vệ sinh hoặc lưu trú cho chó mèo và gọi chi nhánh PetHealth gần nhà. Hotline ${HOTLINE}.`}
+>
+	<section class="page-hero">
+		<div class="container">
+			<Crumbs items={[{ label: "Đặt lịch khám" }]} />
+			<h1 class="heading-2 hero-title">Đặt lịch khám cho bé</h1>
+			<p class="lead title-2">Điền vài thông tin, trang sẽ soạn sẵn nội dung và số của chi nhánh để chủ nuôi gọi hoặc nhắn tin xác nhận lịch.</p>
+		</div>
+	</section>
+	<section class="section section--flush-top">
+		<div class="container container--form">
+			<form class="form-card" id="booking-form" novalidate>
+				<div class="grid grid--2">
+					<div class="field" data-field="name">
+						<label class="title-4" for="f-name">Tên chủ nuôi</label>
+						<input id="f-name" name="name" autocomplete="name" required />
+						<span class="error caption-2">Nhập tên chủ nuôi, ít nhất 2 ký tự.</span>
+					</div>
+					<div class="field" data-field="phone">
+						<label class="title-4" for="f-phone">Số điện thoại</label>
+						<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xx xxx xxx" />
+						<span class="error caption-2">Số điện thoại chưa đúng. Nhập 10 số, bắt đầu bằng 0.</span>
+					</div>
+				</div>
+				<div class="field" data-field="pet">
+					<span class="title-4">Bé là</span>
+					<div class="radio-row body-6">
+						<label><input type="radio" name="pet" value="Chó" /> Chó</label>
+						<label><input type="radio" name="pet" value="Mèo" /> Mèo</label>
+					</div>
+					<span class="error caption-2">Chọn bé là chó hay mèo.</span>
+				</div>
+				<div class="grid grid--2">
+					<div class="field">
+						<label class="title-4" for="f-petname">Tên bé (không bắt buộc)</label>
+						<input id="f-petname" name="pet_name" />
+					</div>
+					<div class="field">
+						<label class="title-4" for="f-need">Nhu cầu</label>
+						<select id="f-need" name="need">{needs.map((n) => <option>{n}</option>)}</select>
+					</div>
+				</div>
+				<div class="grid grid--2">
+					<div class="field" data-field="branch">
+						<label class="title-4" for="f-branch">Chi nhánh</label>
+						<select id="f-branch" name="branch" required>
+							<option value="">Chọn chi nhánh</option>
+							{
+								REGIONS.map((r) => (
+									<optgroup label={r.name}>
+										{r.branches.map((b) => (
+											<option value={slugify(b.name)} data-tel={tel(b.phone).slice(4)}>
+												{b.name}
+											</option>
+										))}
+									</optgroup>
+								))
+							}
+						</select>
+						<span class="error caption-2">Chọn chi nhánh muốn đến.</span>
+					</div>
+					<div class="field">
+						<label class="title-4" for="f-date">Ngày mong muốn</label>
+						<input id="f-date" name="date" type="date" />
+					</div>
+				</div>
+				<div class="field">
+					<label class="title-4" for="f-note">Ghi chú cho bác sĩ (không bắt buộc)</label>
+					<textarea id="f-note" name="note" placeholder="Ví dụ: bé nôn 2 lần từ sáng, vẫn ăn được"></textarea>
+				</div>
+				<button class="btn btn--primary btn--lg button-md" type="submit"><i class="ph ph-calendar-check"></i>Soạn lịch hẹn</button>
+				<p class="caption-2 muted">Trang này không gửi hay lưu thông tin của chủ nuôi. Lịch chỉ được giữ khi chi nhánh xác nhận qua điện thoại hoặc tin nhắn.</p>
+			</form>
+			<div class="result" id="booking-result" hidden aria-live="polite">
+				<h2 class="heading-6">Nội dung đã soạn sẵn</h2>
+				<pre class="body-6"></pre>
+				<div class="actions">
+					<a class="btn btn--primary button-md" data-call href="#"><i class="ph ph-phone-call"></i><span data-call-label>Gọi chi nhánh</span></a>
+					<button class="btn btn--ghost button-md" type="button" data-copy><i class="ph ph-copy"></i><span>Sao chép nội dung</span></button>
+				</div>
+				<p class="caption-2 muted">Gọi chi nhánh để xác nhận giờ khám, hoặc dán nội dung này khi nhắn tin cho fanpage chi nhánh.</p>
+			</div>
+		</div>
+	</section>
+</Base>

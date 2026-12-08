@@ -1,0 +1,20 @@
+---
+interface Props {
+	items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+const trail = [{ label: "Trang chủ", href: "/" }, ...items];
+---
+
+<nav aria-label="Đường dẫn">
+	<ol class="crumbs">
+		{
+			trail.map((c, i) => (
+				<>
+					{i > 0 && <li aria-hidden="true">/</li>}
+					<li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+				</>
+			))
+		}
+	</ol>
+</nav>

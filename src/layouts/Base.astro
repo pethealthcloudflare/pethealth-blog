@@ -1,0 +1,115 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { DEFAULT_OG_IMAGE, SITE_NAME, jsonLd } from "../consts";
+
+interface Props {
+	title: string;
+	description: string;
+	image?: string;
+	ogType?: "website" | "article";
+	noindex?: boolean;
+	schema?: unknown;
+}
+
+const { title, description, image = DEFAULT_OG_IMAGE, ogType = "website", noindex = false, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="vi" class="no-js">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:locale" content="vi_VN" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" content="#ffffff" />
+		<!--
+			Theme before first paint: light from 06:00 to 18:00 on the reader's own clock, dark otherwise.
+			A choice from the toggle lasts until the next 06:00 or 18:00; a choice in the footer stays until changed.
+			?gio=20 previews the site at 20:00 in this tab, ?gio=off goes back to the real clock.
+		-->
+		<script is:inline>
+			(function () {
+				var d = document.documentElement, KEY = "ph-theme", GIO = "ph-gio";
+				d.className = d.className.replace("no-js", "js");
+				try {
+					var q = new URLSearchParams(location.search).get("gio");
+					if (q !== null) {
+						if (/^\d{1,2}$/.test(q) && +q < 24) sessionStorage.setItem(GIO, String(+q));
+						else sessionStorage.removeItem(GIO);
+						var old = JSON.parse(localStorage.getItem(KEY) || "null");
+						if (old && old.until) localStorage.removeItem(KEY);
+					}
+				} catch (e) {}
+				function testHour() {
+					try { var g = sessionStorage.getItem(GIO); return g === null ? null : +g; } catch (e) { return null; }
+				}
+				function now() { var t = new Date(), h = testHour(); if (h !== null) t.setHours(h); return t; }
+				function auto() { var h = now().getHours(); return h >= 6 && h < 18 ? "light" : "dark"; }
+				function next() {
+					var t = now(), h = t.getHours();
+					t.setMinutes(0, 0, 0);
+					if (h < 6) t.setHours(6);
+					else if (h < 18) t.setHours(18);
+					else { t.setDate(t.getDate() + 1); t.setHours(6); }
+					return t;
+				}
+				function read() {
+					try {
+						var o = JSON.parse(localStorage.getItem(KEY) || "null");
+						if (o && (o.theme === "light" || o.theme === "dark")) {
+							if (!o.until || now().getTime() < o.until) return o;
+							localStorage.removeItem(KEY);
+						}
+					} catch (e) {}
+					return null;
+				}
+				function write(o) {
+					try { if (o) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch (e) {}
+				}
+				function current() { var o = read(); return o ? o.theme : auto(); }
+				function apply() {
+					var t = current();
+					d.setAttribute("data-theme", t);
+					var m = document.querySelector('meta[name="theme-color"]');
+					if (m) m.setAttribute("content", t === "dark" ? "#181818" : "#ffffff");
+					return t;
+				}
+				window.phTheme = { testHour: testHour, now: now, auto: auto, next: next, read: read, write: write, current: current, apply: apply };
+				apply();
+			})();
+		</script>
+		<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="alternate" type="application/rss+xml" title={`Kiến thức | ${SITE_NAME}`} href="/rss.xml" />
+		<link rel="preload" href="/fonts/icielcadena.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+		{schema !== undefined && <script type="application/ld+json" set:html={jsonLd(schema)} />}
+	</head>
+	<body>
+		<Header />
+		<main id="main">
+			<slot />
+		</main>
+		<Footer />
+		<div class="toast" role="status" aria-live="polite" data-toast></div>
+		<p class="test-badge" data-test-badge hidden></p>
+		<script src="../scripts/main.js"></script>
+	</body>
+</html>

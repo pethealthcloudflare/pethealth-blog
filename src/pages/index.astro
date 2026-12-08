@@ -1,0 +1,206 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Faq from "../components/Faq.astro";
+import PostCard from "../components/PostCard.astro";
+import { BRANCH_COUNT, BRANCH_SPLIT, HOTLINE, HOTLINE_TEL, LOGO, SITE_NAME, SOCIAL } from "../consts";
+import { FAQ } from "../data/faq";
+import { featuredPost, getPosts, topicCounts } from "../lib/posts";
+
+const posts = await getPosts();
+const featured = featuredPost(posts);
+const topics = topicCounts(posts);
+
+// Named only when every article carries the same reviewer, so the claim stays true as posts are added.
+const reviewers = [...new Set(posts.map((p) => p.data.reviewer).filter(Boolean))];
+const reviewer = posts.length > 0 && posts.every((p) => p.data.reviewer) && reviewers.length === 1 ? reviewers[0] : undefined;
+
+const QUICK = ["Nôn", "Tiêu chảy", "Parvo", "Gửi Tết"];
+
+// Straight from the articles "Chó mèo nôn" and "Chó bị tiêu chảy", both reviewed by the vet.
+const SIGNS = [
+	"Nôn liên tục, hoặc nôn kèm lờ đờ",
+	"Nôn ra máu",
+	"Bụng chướng, cố nôn mà không ra được",
+	"Phân có máu, mùi tanh nặng",
+	"Bỏ ăn, lờ đờ, nằm một chỗ",
+	"Chó con chưa tiêm đủ mũi mà tiêu chảy",
+];
+
+const orgId = new URL("/#org", Astro.site).href;
+const schema = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Organization",
+			"@id": orgId,
+			name: SITE_NAME,
+			url: new URL("/", Astro.site).href,
+			logo: new URL(LOGO.large, Astro.site).href,
+			telephone: HOTLINE,
+			sameAs: SOCIAL.map((s) => s.href),
+		},
+		{
+			"@type": "FAQPage",
+			mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+		},
+	],
+};
+---
+
+<Base
+	title={`${SITE_NAME} | Kiến thức chăm chó mèo, khám tại ${BRANCH_COUNT} chi nhánh`}
+	description={`Bài viết ngắn về nôn, tiêu chảy, Parvo, sơ cứu và lưu trú cho chó mèo, có bác sĩ thú y thẩm định. Khám tại ${BRANCH_COUNT} chi nhánh PetHealth, hotline ${HOTLINE}.`}
+	schema={schema}
+>
+	<section class="hero">
+		<div class="container hero-grid">
+			<div class="hero-copy">
+				<p class="eyebrow rise" style="--i:0"><i class="ph ph-paw-print" aria-hidden="true"></i>Kiến thức chăm chó mèo từ PetHealth</p>
+				<h1 class="heading-1 hero-title rise" style="--i:1">Biết lúc nào theo dõi ở nhà,<br />lúc nào đưa bé đi&nbsp;khám</h1>
+				<p class="lead title-2 rise" style="--i:2">
+					Bài viết ngắn về nôn, tiêu chảy, Parvo, sơ cứu và lưu trú. Chưa chắc thì gọi {HOTLINE}, có {BRANCH_COUNT} chi nhánh gần nhà.
+				</p>
+				<form class="search-box rise" style="--i:3" action="/kien-thuc/" method="get" role="search">
+					<i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+					<label class="sr-only" for="hero-q">Tìm bài viết</label>
+					<input id="hero-q" type="search" name="q" placeholder="Bé đang bị gì? Ví dụ: nôn, tiêu chảy" />
+					<button class="btn btn--primary button-sm" type="submit">Tìm bài</button>
+				</form>
+				<div class="quick rise" style="--i:4">
+					<span class="caption-1 muted">Hay được tìm:</span>
+					{QUICK.map((q) => <a class="quick-chip" href={`/kien-thuc/?q=${encodeURIComponent(q)}`}>{q}</a>)}
+				</div>
+				<p class="proof caption-1 rise" style="--i:5">
+					<i class="ph ph-seal-check" aria-hidden="true"></i>
+					{reviewer ? `Mọi bài được ${reviewer} thẩm định.` : "Bài viết có bác sĩ thú y PetHealth thẩm định."}
+				</p>
+			</div>
+			{featured && <PostCard post={featured} feature badge="Bài nổi bật" eager level="h2" />}
+		</div>
+	</section>
+
+	{
+		topics.length > 0 && (
+			<section class="section" aria-labelledby="chu-de">
+				<div class="container">
+					<div class="section-head reveal">
+						<div>
+							<p class="eyebrow">Chủ đề</p>
+							<h2 class="heading-3" id="chu-de">Tìm theo điều bé đang gặp</h2>
+						</div>
+						<a class="text-link body-1" href="/kien-thuc/">
+							Xem tất cả bài viết
+							<i class="ph ph-arrow-right" aria-hidden="true" />
+						</a>
+					</div>
+					<div class="topics">
+						{topics.map((t) => (
+							<a class={`topic tone-${t.tone} reveal`} href={`/kien-thuc/?chu-de=${t.slug}`}>
+								<span class="topic__icon">
+									<i class={`ph ${t.icon}`} aria-hidden="true" />
+								</span>
+								<i class="ph ph-arrow-up-right topic__arrow" aria-hidden="true" />
+								<h3 class="heading-6">{t.tag}</h3>
+								{t.blurb && <p class="topic__blurb body-5">{t.blurb}</p>}
+								<p class="topic__count caption-3">{t.count} bài</p>
+							</a>
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<section class="section" aria-labelledby="bai-moi">
+		<div class="container">
+			<div class="section-head reveal">
+				<div>
+					<p class="eyebrow">Bài mới</p>
+					<h2 class="heading-3" id="bai-moi">Chủ nuôi nên đọc</h2>
+				</div>
+			</div>
+			<div class="filter-bar" data-post-filter>
+				<div class="chips" role="group" aria-label="Lọc bài theo chủ đề">
+					<button class="chip" type="button" data-topic="all" data-label="Tất cả" aria-pressed="true">Tất cả</button>
+					{
+						topics.map((t) => (
+							<button class="chip" type="button" data-topic={t.slug} data-label={t.tag} aria-pressed="false">
+								{t.tag}
+							</button>
+						))
+					}
+				</div>
+			</div>
+			<p class="filter-note caption-1" data-filter-note aria-live="polite"></p>
+			<div class="post-grid" data-post-list>
+				{posts.map((p) => <PostCard post={p} defaultHidden={p.id === featured?.id} />)}
+			</div>
+			<div class="empty" data-filter-empty hidden>
+				<i class="ph ph-book-open-text" aria-hidden="true"></i>
+				<h3 class="title-1">Chủ đề này chưa có bài</h3>
+				<p class="body-5 muted">Chọn chủ đề khác, hoặc gọi {HOTLINE} để hỏi bác sĩ.</p>
+				<div class="actions">
+					<button class="btn btn--ghost button-sm" type="button" data-filter-reset>Xem tất cả bài</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="tagline" aria-label="Lời nhắn từ PetHealth">
+		<div class="container">
+			<p class="tagline-text" data-tagline>Bé không nói được<br /> mình đau ở đâu.<br /> Chưa chắc thì cứ hỏi<br /> bác sĩ trước đã.</p>
+		</div>
+	</section>
+
+	<section class="section" aria-labelledby="di-kham-ngay">
+		<div class="container">
+			<div class="signs reveal">
+				<div class="signs-copy">
+					<p class="eyebrow"><i class="ph ph-warning" aria-hidden="true"></i>Đi khám ngay</p>
+					<h2 class="heading-3" id="di-kham-ngay">Thấy một trong các dấu hiệu này, đưa bé đi khám luôn</h2>
+					<p class="body-2 signs-muted">
+						Đừng chờ theo dõi thêm ở nhà. Với chó mèo con, không nên để quá 24 giờ mới đi khám. PetHealth có {BRANCH_COUNT} chi nhánh: {BRANCH_SPLIT}.
+					</p>
+					<div class="signs-actions">
+						<a class="btn btn--inverse button-md" href={HOTLINE_TEL}><i class="ph ph-phone-call" aria-hidden="true"></i>Gọi {HOTLINE}</a>
+						<a class="btn btn--outline-inverse button-md" href="/chi-nhanh/"><i class="ph ph-map-pin" aria-hidden="true"></i>Tìm chi nhánh gần nhà</a>
+					</div>
+				</div>
+				<ul class="signs-list">
+					{
+						SIGNS.map((s) => (
+							<li class="sign">
+								<span class="sign__icon">
+									<i class="ph ph-warning-circle" aria-hidden="true" />
+								</span>
+								<p class="body-2">{s}</p>
+							</li>
+						))
+					}
+				</ul>
+				<p class="signs-source caption-1">
+					Theo hai bài <a href="/kien-thuc/cho-meo-non/">Chó mèo nôn</a> và <a href="/kien-thuc/cho-tieu-chay/">Chó bị tiêu chảy</a>, đã được bác sĩ thẩm định.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" aria-labelledby="hoi-dap">
+		<div class="container faq-layout">
+			<div class="section-head reveal">
+				<div>
+					<p class="eyebrow">Câu hỏi thường gặp</p>
+					<h2 class="heading-3" id="hoi-dap">Chủ nuôi hay hỏi</h2>
+					<p class="body-2 muted">Chưa thấy câu trả lời? Gọi <a class="text-link" href={HOTLINE_TEL}>{HOTLINE}</a>.</p>
+				</div>
+			</div>
+			<Faq items={FAQ} />
+		</div>
+	</section>
+
+	<CtaBand
+		title="Bé có dấu hiệu lạ? Gọi bác sĩ ngay"
+		text="Chưa biết chi nhánh nào gần nhất, gọi hoặc nhắn tin cho PetHealth để được chỉ chi nhánh gần chủ nuôi nhất."
+	/>
+</Base>
