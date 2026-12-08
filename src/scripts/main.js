@@ -131,7 +131,14 @@
       return;
     }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+      // Things that enter together (a row of cards) arrive one after another, at most 5 steps.
+      var k = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.style.setProperty("--i", String(Math.min(k++, 5)));
+        en.target.classList.add("is-in");
+        io.unobserve(en.target);
+      });
     }, { rootMargin: "0px 0px -10% 0px" });
     reveals.forEach(function (el) { io.observe(el); });
   })();
@@ -227,7 +234,18 @@
       chips.forEach(function (c) { if (c.getAttribute("data-topic") === wanted) topic = wanted; });
       if (search) search.value = params.get("q") || "";
     }
-    var run = function () {
+    var started = false;
+    // Replay the rise on a card that the filter (re)shows: drop the class, force a reflow, add it back.
+    var showIn = function (p, i) {
+      p.classList.add("is-in");
+      p.classList.remove("is-shown");
+      void p.offsetWidth;
+      p.style.setProperty("--i", String(Math.min(i, 6)));
+      p.classList.add("is-shown");
+    };
+    // all: animate every card left on screen (chip, reset); otherwise only the ones that come back (typing).
+    var run = function (all) {
+      var n = 0;
       var raw = search ? search.value.trim() : "";
       var words = fold(raw).split(" ").filter(Boolean);
       var label = "";
@@ -242,8 +260,10 @@
         var ok = (topic === "all" || p.getAttribute("data-topic") === topic) &&
           words.every(function (w) { return text.indexOf(w) !== -1; });
         if (ok && topic === "all" && !words.length && p.hasAttribute("data-default-hidden")) ok = false;
+        var was = p.hidden;
         p.hidden = !ok;
         if (ok) shown++;
+        if (ok && started && (all === true || was)) showIn(p, n++);
       });
       if (empty) empty.hidden = shown > 0;
       if (note) {
@@ -261,7 +281,7 @@
       }
     };
     chips.forEach(function (c) {
-      c.addEventListener("click", function () { topic = c.getAttribute("data-topic"); run(); });
+      c.addEventListener("click", function () { topic = c.getAttribute("data-topic"); run(true); });
     });
     if (search) {
       search.addEventListener("input", run);
@@ -270,10 +290,11 @@
     if (reset) reset.addEventListener("click", function () {
       topic = "all";
       if (search) search.value = "";
-      run();
+      run(true);
       (search || chips[0]).focus();
     });
     run();
+    started = true;
   })();
 
   // Branch filter and search.

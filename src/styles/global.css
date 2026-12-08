@@ -660,18 +660,23 @@ a.tag:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 /* Motion */
-.js .reveal { opacity: 0; transform: translateY(var(--s-400)); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
-.js .reveal.is-in { opacity: 1; transform: none; }
+/* Reveals use animations, not transitions, so an element keeps its own hover transition. */
+@keyframes reveal { from { opacity: 0; transform: translateY(var(--s-400)); } }
 @keyframes rise { from { opacity: 0; transform: translateY(var(--s-300)); } }
+@keyframes fade { from { opacity: 0; } }
+.js .reveal:not(.is-in) { opacity: 0; }
+.js .reveal.is-in { animation: reveal 700ms var(--ease) both; animation-delay: calc(var(--i, 0) * 80ms); }
 .js .rise { animation: rise 700ms var(--ease) both; animation-delay: calc(var(--i, 0) * 80ms); }
+/* Cards brought back by a topic chip or the search box rise in one after another (60ms step). */
+.js .post-card.is-shown { animation: rise 500ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 500ms; animation-timing-function: var(--ease); }
 @media (prefers-reduced-motion: reduce) {
-	.js .reveal { transform: none; transition: opacity 300ms var(--ease); }
+	.js .reveal.is-in, .js .post-card.is-shown { animation: fade 300ms var(--ease) both; }
 	.js .rise { animation: none; }
 	.mobile-menu a { transform: none; }
 	.tagline .word { opacity: 1; transition: none; }
 	.btn:hover, .post-card:hover, .topic:hover { translate: none; }
-	.post-card:hover .post-card__media img { transform: none; }
+	.post-card:hover .post-card__media picture img { transform: none; }
 }
 
 /* Small helpers used by the inner pages. Body text stays Medium (500) everywhere, as asked. */

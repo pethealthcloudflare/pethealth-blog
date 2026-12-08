@@ -25,7 +25,8 @@ const Heading = level;
 ---
 
 <article
-	class:list={["post-card", { "post-card--feature": feature }]}
+	class:list={["post-card", eager ? "rise" : "reveal", { "post-card--feature": feature }]}
+	style={eager ? "--i:2" : undefined}
 	data-post
 	data-topic={topicSlug}
 	data-search={searchIndex(post)}
