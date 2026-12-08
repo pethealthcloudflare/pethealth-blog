@@ -1,0 +1,47 @@
+{
+  "_nguon": "Album '23 chi nhánh' đã duyệt (sources/pethealth/cho-dang/2026-12-05-album-23-chi-nhanh), Giang duyệt 28/11/2026. Sửa địa chỉ, số điện thoại ở đây rồi chạy lại build.py.",
+  "hotline": "1900 299 982",
+  "regions": [
+    {
+      "id": "ha-noi",
+      "name": "Hà Nội",
+      "branches": [
+        {"name": "Hai Bà Trưng", "address": "255A Trần Khát Chân", "city": "Hà Nội", "phone": "032.690.8882"},
+        {"name": "Đống Đa", "address": "55 Trần Quang Diệu", "city": "Hà Nội", "phone": "096.131.9682"},
+        {"name": "Ba Đình", "address": "25 Giảng Võ", "city": "Hà Nội", "phone": "098.694.7882"},
+        {"name": "Long Biên", "address": "443 Nguyễn Văn Cừ", "city": "Hà Nội", "phone": "0933.428.882"},
+        {"name": "Cầu Giấy", "address": "455 Nguyễn Khang", "city": "Hà Nội", "phone": "0975.639.882"},
+        {"name": "Âu Cơ (Tây Hồ)", "address": "240 Âu Cơ", "city": "Hà Nội", "phone": "076.222.9882"},
+        {"name": "Thanh Xuân", "address": "17 Tưởng Dân Bảo, Thanh Liệt", "city": "Hà Nội", "phone": "097.242.8882"},
+        {"name": "Hà Đông", "address": "202 Ngô Quyền", "city": "Hà Nội", "phone": "093.639.8285"},
+        {"name": "Hoàng Mai", "address": "Lô 4 Đền Lừ 1, Tương Mai", "city": "Hà Nội", "phone": "096.997.3882"},
+        {"name": "Mỹ Đình", "address": "87 ngõ 59 Dương Khuê", "city": "Hà Nội", "phone": "093.600.5882"}
+      ]
+    },
+    {
+      "id": "cac-tinh",
+      "name": "Các tỉnh phía Bắc",
+      "branches": [
+        {"name": "Từ Sơn", "address": "295 Trần Phú", "city": "Bắc Ninh", "phone": "096.612.1287"},
+        {"name": "Bắc Ninh", "address": "47 Tạ Quang Bửu", "city": "Bắc Ninh", "phone": "0222.650.8882"},
+        {"name": "Hải Phòng", "address": "300 Lạch Tray", "city": "Hải Phòng", "phone": "0972.584.882"},
+        {"name": "Thái Nguyên", "address": "216 Lương Ngọc Quyến", "city": "Thái Nguyên", "phone": "0911.115.882"},
+        {"name": "Việt Trì", "address": "1810 Hùng Vương", "city": "Phú Thọ", "phone": "085.858.2282"},
+        {"name": "Tuyên Quang", "address": "57 Hà Huy Tập", "city": "Tuyên Quang", "phone": "089.858.2282"},
+        {"name": "Ninh Bình", "address": "101 Đinh Tiên Hoàng", "city": "Ninh Bình", "phone": "097.871.9882"},
+        {"name": "Thanh Hóa", "address": "43 Đại lộ Lê Lợi", "city": "Thanh Hóa", "phone": "097.609.4882"},
+        {"name": "Vinh", "address": "82 Nguyễn Thị Minh Khai", "city": "Nghệ An", "phone": "0964.892.882"}
+      ]
+    },
+    {
+      "id": "tp-hcm",
+      "name": "TP.HCM",
+      "branches": [
+        {"name": "Tân Bình", "address": "950 Âu Cơ", "city": "TP.HCM", "phone": "0947.062.882"},
+        {"name": "Gò Vấp", "address": "1459 Phan Văn Trị", "city": "TP.HCM", "phone": "0945.042.882"},
+        {"name": "Hồng Bàng (Quận 6)", "address": "462 Hậu Giang", "city": "TP.HCM", "phone": "0938.794.882"},
+        {"name": "Phú Mỹ Hưng (Quận 7)", "address": "033 Nguyễn Văn Linh, KĐT Phú Mỹ Hưng", "city": "TP.HCM", "phone": "0335.536.186"}
+      ]
+    }
+  ]
+}

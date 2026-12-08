@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pethealth-blog.pages.dev/sitemap.xml
